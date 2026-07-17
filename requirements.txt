@@ -1,0 +1,13 @@
+langchain
+langchain-core
+langchain-community
+langchain-text-splitters
+langchain-groq
+pypdf
+pymupdf
+sentence-transformers
+chromadb
+python-dotenv
+fastapi
+uvicorn[standard]
+pydantic

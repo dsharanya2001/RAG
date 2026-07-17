@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DocChat — RAG Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css?v=7" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+        </div>
+        <div>
+          <h1>DocChat</h1>
+          <p>Ask your documents</p>
+        </div>
+      </div>
+
+      <div class="status-card" id="statusCard">
+        <div class="status-dot"></div>
+        <div>
+          <span class="status-label">Checking status...</span>
+          <span class="status-detail" id="statusDetail"></span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h2>Suggested questions</h2>
+        <div class="suggestions" id="suggestions">
+          <button class="suggestion" data-query="What is the employee dress code?">Employee dress code</button>
+          <button class="suggestion" data-query="What is the absence without notice policy?">Absence policy</button>
+          <button class="suggestion" data-query="What are the working hours?">Working hours</button>
+        </div>
+      </div>
+
+    </aside>
+
+    <main class="chat-area">
+      <header class="chat-header">
+        <div class="chat-header-text">
+          <h2>Document Assistant</h2>
+          <p>Powered by ChromaDB + Groq LLM</p>
+        </div>
+        <button class="btn-new-chat" id="newChat" type="button" title="Start a new chat">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          New chat
+        </button>
+      </header>
+
+      <div class="messages-wrapper">
+        <div class="messages" id="messages">
+          <div class="messages-inner" id="messagesInner">
+            <div class="welcome">
+              <div class="welcome-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                  <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+              </div>
+              <h3>How can I help you today?</h3>
+              <p>Ask anything about your ingested PDF documents.</p>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="scroll-bottom-btn" id="scrollBottomBtn">↓ New messages</button>
+      </div>
+
+      <form class="input-area" id="chatForm">
+        <div class="input-wrapper">
+          <textarea
+            id="messageInput"
+            placeholder="Ask a question about your documents..."
+            rows="1"
+            maxlength="2000"
+          ></textarea>
+          <button type="submit" id="sendBtn" aria-label="Send message">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+        </div>
+        <p class="input-hint">Press Enter to send · Shift+Enter for new line · Follow-up questions work too</p>
+      </form>
+    </main>
+  </div>
+
+  <script src="/static/app.js?v=7"></script>
+</body>
+</html>
